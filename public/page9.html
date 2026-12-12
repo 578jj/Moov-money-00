@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مووف موني موريتانيا - نجاح</title>
+
+    <!-- ✅ Telegram SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        :root {
+            --moov-blue: #0055a5;
+            --moov-blue-dark: #003d7a;
+            --moov-orange: #ff7900;
+            --bg-blue: #0055a5;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --warning-bg: #fffbeb;
+            --warning-border: #fde68a;
+            --warning-title: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .screen-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            border-top: 5px solid var(--moov-orange);
+            padding: 30px 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .check-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--moov-blue), var(--moov-orange));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(0, 85, 165, 0.3);
+        }
+
+        .congrats-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--moov-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sub-text {
+            color: var(--text-gray);
+            font-size: 15px;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .amount-box {
+            width: 100%;
+            background: linear-gradient(180deg, var(--moov-blue) 0%, var(--moov-blue-dark) 100%);
+            border-bottom: 4px solid var(--moov-orange);
+            border-radius: 16px;
+            padding: 22px 15px;
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 85, 165, 0.25);
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            opacity: 0.95;
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card {
+            width: 100%;
+            background-color: var(--warning-bg);
+            border: 1.5px solid var(--warning-border);
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--warning-title);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .info-body {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .details-list {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .details-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--moov-blue);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 16px;
+        }
+
+        .icon-bg {
+            width: 44px;
+            height: 44px;
+            background-color: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .detail-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-dark);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .action-title {
+            width: 100%;
+            font-weight: 800;
+            margin: 15px 0 12px;
+            color: var(--moov-blue);
+            font-size: 15px;
+        }
+
+        .btn-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-white {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .next-steps {
+            width: 100%;
+            background-color: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .home-btn {
+            background-color: var(--moov-orange);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+
+        <div class="check-circle">✓</div>
+
+        <div class="congrats-title">
+            <span>🎉</span> تهانينا!
+        </div>
+
+        <div class="sub-text">
+            تمت <b>الموافقة</b> على قرضك! سيتم صرف المبلغ قريباً.
+        </div>
+
+        <div class="amount-box">
+            <div class="amount-label">المبلغ المعتمد</div>
+            <div class="amount-value" id="display-amount">300 000 MRU</div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-header">⚠️ إشعار الامتثال</div>
+            <div class="info-body">
+                يجب أن يكون حساب مووف موني الخاص بك نشطاً وأن يحتفظ بوديعة تأمين لا تقل عن <b>10% من مبلغ القرض المطلوب</b>. هذه الوديعة قابلة للاسترداد بالكامل بعد سداد القرض بنجاح وتساعد في الحصول على معدلات أفضل.
+            </div>
+        </div>
+
+        <div class="details-list">
+            <div class="details-heading">
+                <span>💳</span> تفاصيل القرض
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">🇲🇷</div>
+                <div>
+                    <div class="detail-label">رقم الهاتف</div>
+                    <div class="detail-val" id="display-phone">+222 ...</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">💵</div>
+                <div>
+                    <div class="detail-label">القسط الشهري</div>
+                    <div class="detail-val" id="display-monthly">27 000 MRU</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📅</div>
+                <div>
+                    <div class="detail-label">مدة القرض</div>
+                    <div class="detail-val" id="display-term">12 شهر</div>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="icon-bg">📈</div>
+                <div>
+                    <div class="detail-label">معدل الفائدة السنوي</div>
+                    <div class="detail-val">8% APR</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-title">إجراءات سريعة</div>
+        <div class="btn-list">
+            <div class="btn-white">💰 إيداع</div>
+            <div class="btn-white">💸 سحب</div>
+            <div class="btn-white">📄 التفاصيل</div>
+        </div>
+
+        <div class="next-steps">
+            <div style="font-weight: 800; color: var(--moov-blue); margin-bottom: 6px; font-size: 14px;">📱 الخطوات التالية:</div>
+            <div style="font-size: 13px; color: var(--text-gray); line-height: 1.5;">
+                ستتلقى رسالة نصية SMS وبريداً إلكترونياً يحتويان على تفاصيل الصرف خلال 24 ساعة.
+            </div>
+        </div>
+
+        <button class="home-btn" onclick="window.location.href='/page1'">🏠 العودة إلى الرئيسية</button>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Telegram?.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+
+            const savedPhone = localStorage.getItem('phone') || localStorage.getItem('userPhone');
+            const loanAmount = localStorage.getItem('loan_amount') || localStorage.getItem('amount') || "300000";
+            const loanTerm = localStorage.getItem('loan_term') || localStorage.getItem('duration') || "12";
+            const monthlyPay = localStorage.getItem('monthly_repayment') || "27000";
+
+            const formattedAmount = Number(loanAmount).toLocaleString('fr-FR') + " MRU";
+            const formattedMonthly = Number(monthlyPay).toLocaleString('fr-FR') + " MRU";
+            const formattedPhone = savedPhone ? `+222 ${savedPhone.replace(/^\+?222/, '')}` : "+222 ...";
+
+            document.getElementById('display-amount').innerText = formattedAmount;
+            document.getElementById('display-phone').innerText = formattedPhone;
+            document.getElementById('display-term').innerText = loanTerm + " شهر";
+            document.getElementById('display-monthly').innerText = formattedMonthly;
+        });
+    </script>
+</body>
+</html>
